@@ -37,8 +37,6 @@ const AMBER = '#FBBF24';
 const FONT = "'Noto Sans JP', sans-serif";
 const SPRING_SMOOTH = {damping: 18, stiffness: 120, mass: 0.9};
 
-const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
-
 const fadeIn = (frame: number, start: number, end: number) =>
   interpolate(frame, [start, end], [0, 1], {
     extrapolateLeft: 'clamp',
@@ -179,39 +177,6 @@ const PersistentBackdrop: React.FC = () => {
         }}
       />
 
-      {/* 上端セーフエリア付近の連続プログレスライン（本編 0..43s） */}
-      {frame < 1290 && (
-        <svg
-          width={1080}
-          height={20}
-          style={{position: 'absolute', top: 132, left: 0}}
-        >
-          <line
-            x1={72}
-            y1={10}
-            x2={1008}
-            y2={10}
-            stroke="rgba(148,163,184,0.22)"
-            strokeWidth={4}
-            strokeLinecap="round"
-          />
-          <line
-            x1={72}
-            y1={10}
-            x2={72 + 936 * clamp01(frame / 1290)}
-            y2={10}
-            stroke={
-              amberWeight > 0.5
-                ? AMBER
-                : emeraldWeight > 0.6
-                  ? EMERALD
-                  : CYAN
-            }
-            strokeWidth={5}
-            strokeLinecap="round"
-          />
-        </svg>
-      )}
     </AbsoluteFill>
   );
 };
