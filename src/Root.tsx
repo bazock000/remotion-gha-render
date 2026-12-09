@@ -4,6 +4,7 @@ import {TestVideo} from './TestVideo';
 import {ThreeTest} from './ThreeTest';
 import {SkillCheck} from './SkillCheck';
 import {GrokBuildVideo} from './GrokBuildVideo';
+import {GrokBuildV2} from './GrokBuildV2';
 
 export const Root: React.FC = () => {
   return (
@@ -35,6 +36,14 @@ export const Root: React.FC = () => {
       <Composition
         id="GrokBuildVideo"
         component={GrokBuildVideo}
+        durationInFrames={1470}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="GrokBuildV2"
+        component={GrokBuildV2}
         durationInFrames={1470}
         fps={30}
         width={1080}
